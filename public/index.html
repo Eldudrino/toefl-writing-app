@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TOEFL Writing Practice</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="brand-panel" aria-label="Application summary">
+        <div>
+          <p class="eyebrow">TOEFL 2026 Writing</p>
+          <h1>Practice email and academic discussion tasks with saved feedback.</h1>
+        </div>
+        <div class="source-note">
+          Based on ETS-listed 2026 writing task types: Write an Email and Write for an Academic Discussion.
+        </div>
+      </section>
+
+      <section class="work-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="userLabel">Student workspace</p>
+            <h2 id="screenTitle">Sign in or create an account</h2>
+          </div>
+          <button id="signOutButton" class="ghost hidden" type="button">Sign out</button>
+        </header>
+
+        <section id="authScreen" class="screen">
+          <div class="tabs" role="tablist" aria-label="Authentication mode">
+            <button class="tab active" id="signinTab" type="button">Sign in</button>
+            <button class="tab" id="signupTab" type="button">Sign up</button>
+          </div>
+          <form id="authForm" class="form-stack">
+            <label id="nameField" class="hidden">
+              Name
+              <input id="nameInput" autocomplete="name" />
+            </label>
+            <label>
+              Email
+              <input id="emailInput" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              Password
+              <input id="passwordInput" type="password" autocomplete="current-password" minlength="6" required />
+            </label>
+            <p id="authError" class="error" role="alert"></p>
+            <button class="primary" type="submit" id="authSubmit">Sign in</button>
+          </form>
+        </section>
+
+        <section id="readyScreen" class="screen hidden">
+          <div class="ready-block">
+            <p class="eyebrow">Two timed tasks</p>
+            <h2>Are you ready?</h2>
+            <p>You will write one email and one academic discussion response. Each task is set to 10 minutes.</p>
+            <button id="startButton" class="primary" type="button">Yes, start</button>
+          </div>
+          <div>
+            <div class="section-head">
+              <h3>Review your previous practice</h3>
+              <button id="refreshHistoryButton" class="ghost" type="button">Refresh</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </section>
+
+        <section id="practiceScreen" class="screen hidden">
+          <div class="task-meta">
+            <div>
+              <p class="eyebrow" id="taskStep">Task 1 of 2</p>
+              <h2 id="taskTitle">Write an Email</h2>
+            </div>
+            <div class="timer" id="timer">10:00</div>
+          </div>
+
+          <article id="promptCard" class="prompt-card"></article>
+
+          <label class="response-label" for="responseInput">Your response</label>
+          <textarea id="responseInput" spellcheck="true"></textarea>
+          <div class="writing-tools">
+            <span id="wordCount">0 words</span>
+            <button id="submitTaskButton" class="primary" type="button">Submit response</button>
+          </div>
+        </section>
+
+        <section id="timeUpScreen" class="screen hidden">
+          <div class="ready-block">
+            <p class="eyebrow">Time is up</p>
+            <h2>Do you want to continue writing?</h2>
+            <p>Your current response is saved on this screen. You can keep writing or submit it now.</p>
+            <div class="button-row">
+              <button id="continueButton" class="ghost" type="button">Continue writing</button>
+              <button id="finishNowButton" class="primary" type="button">Submit now</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="feedbackScreen" class="screen hidden">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Practice complete</p>
+              <h2>Your feedback</h2>
+            </div>
+            <button id="newPracticeButton" class="ghost" type="button">New practice</button>
+          </div>
+          <div id="feedbackOutput" class="feedback-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

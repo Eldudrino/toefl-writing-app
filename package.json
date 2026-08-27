@@ -1,0 +1,15 @@
+{
+  "name": "toefl-writing-practice",
+  "version": "1.0.0",
+  "description": "TOEFL 2026 writing practice app for email and academic discussion tasks.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@google/genai": "^2.16.0"
+  }
+}

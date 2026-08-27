@@ -1,0 +1,579 @@
+:root {
+  color-scheme: light;
+  --ink: #17202a;
+  --muted: #647184;
+  --line: #d9e0e8;
+  --paper: #ffffff;
+  --soft: #f4f7fb;
+  --accent: #0c7c74;
+  --accent-dark: #075f59;
+  --warn: #b54708;
+  --rose: #b42318;
+  --navy: #213547;
+  --gold: #d89b18;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #edf4f3 0%, #f8fbff 44%, #fff8ed 100%);
+  color: var(--ink);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px;
+  background: var(--navy);
+  color: white;
+}
+
+.brand-panel h1 {
+  margin: 0;
+  max-width: 11ch;
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.source-note {
+  max-width: 36ch;
+  color: #d9e8e6;
+  line-height: 1.55;
+}
+
+.work-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 36px;
+  overflow: auto;
+}
+
+.topbar,
+.section-head,
+.task-meta,
+.writing-tools,
+.button-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar h2,
+.section-head h2,
+.task-meta h2,
+.ready-block h2 {
+  margin: 4px 0 0;
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand-panel .eyebrow {
+  color: #9fe2da;
+}
+
+.screen {
+  width: min(900px, 100%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.tabs {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  margin-bottom: 20px;
+}
+
+.tab {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: white;
+}
+
+.form-stack {
+  display: grid;
+  gap: 16px;
+  max-width: 440px;
+}
+
+label,
+.response-label {
+  display: grid;
+  gap: 8px;
+  color: var(--navy);
+  font-weight: 750;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  outline: none;
+}
+
+input {
+  height: 46px;
+  padding: 0 14px;
+}
+
+textarea {
+  min-height: 300px;
+  resize: vertical;
+  padding: 16px;
+  line-height: 1.55;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(12, 124, 116, 0.14);
+}
+
+.primary,
+.ghost {
+  min-height: 42px;
+  border-radius: 8px;
+  padding: 0 18px;
+  font-weight: 800;
+}
+
+.primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.primary:hover {
+  background: var(--accent-dark);
+}
+
+.ghost {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+}
+
+.ready-block,
+.prompt-card,
+.feedback-card,
+.history-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 40px rgba(33, 53, 71, 0.08);
+}
+
+.ready-block {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 30px;
+  padding: 28px;
+}
+
+.ready-block p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.timer {
+  min-width: 92px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: white;
+  color: var(--accent-dark);
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.timer.warning {
+  color: var(--warn);
+}
+
+.prompt-card {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0;
+  padding: 24px;
+}
+
+.prompt-card h3,
+.feedback-card h3,
+.history-card h3 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.prompt-card p,
+.prompt-card li,
+.feedback-card li,
+.history-card p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.prompt-card ul,
+.feedback-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.student-posts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.student-post {
+  border-left: 4px solid var(--gold);
+  padding: 12px 14px;
+  background: var(--soft);
+}
+
+.student-post strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.writing-tools {
+  margin-top: 14px;
+}
+
+#wordCount {
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.error {
+  min-height: 20px;
+  margin: 0;
+  color: var(--rose);
+  font-weight: 700;
+}
+
+.history-list,
+.feedback-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.feedback-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.feedback-card,
+.history-card {
+  padding: 20px;
+}
+
+.history-card.clickable {
+  cursor: pointer;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.history-card.clickable:hover,
+.history-card.clickable:focus {
+  border-color: var(--accent);
+  box-shadow: 0 16px 44px rgba(12, 124, 116, 0.14);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.feedback-card.full {
+  grid-column: 1 / -1;
+}
+
+.task-review-tabs {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.task-review-card {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  background: white;
+  color: var(--ink);
+  text-align: left;
+}
+
+.task-review-card.active,
+.task-review-card:hover,
+.task-review-card:focus {
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(12, 124, 116, 0.12);
+  outline: none;
+}
+
+.task-review-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.review-layout {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  gap: 18px;
+}
+
+.marked-response {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  background: white;
+  box-shadow: 0 14px 40px rgba(33, 53, 71, 0.08);
+}
+
+.marked-response h3 {
+  margin: 0 0 14px;
+  color: var(--navy);
+}
+
+.marked-response p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.annotation {
+  position: relative;
+  border-bottom: 3px solid #d89b18;
+  background: #fff4cf;
+  border-radius: 3px;
+  padding: 1px 2px;
+}
+
+.annotation-popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 10;
+  display: none;
+  width: min(340px, 80vw);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: #17202a;
+  color: white;
+  box-shadow: 0 18px 45px rgba(23, 32, 42, 0.28);
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.annotation:hover .annotation-popover,
+.annotation:focus .annotation-popover {
+  display: grid;
+  gap: 8px;
+}
+
+.annotation-popover strong {
+  color: #9fe2da;
+  text-transform: capitalize;
+}
+
+.annotation-popover em {
+  color: #ffe6a3;
+  font-style: normal;
+}
+
+.annotation-popover span {
+  color: #ecf3f6;
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  border-radius: 999px;
+  padding: 0 12px;
+  background: #e7f5f3;
+  color: var(--accent-dark);
+  font-weight: 900;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    min-height: 260px;
+    padding: 28px;
+  }
+
+  .brand-panel h1 {
+    max-width: 16ch;
+  }
+
+  .work-panel {
+    padding: 24px;
+  }
+
+  .topbar,
+  .section-head,
+  .task-meta,
+  .writing-tools,
+  .button-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .student-posts,
+  .feedback-grid,
+  .task-review-tabs,
+  .review-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   Modern UI Animations & Hover Enhancements
+   ========================================================================== */
+
+/* 1. Global Smoothness */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* 2. Entrance Keyframes for Screens & Cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* Apply fade-in animation when switching screens */
+.screen:not(.hidden) {
+  animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3. Interactive Card Hover Effects */
+.prompt-card, .history-card, .student-post {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.history-card:hover, .prompt-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+}
+
+.history-card:active {
+  transform: translateY(-1px);
+}
+
+/* 4. Button Hover & Active States */
+button, .button {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* 5. Smooth Focus Glow for Essay Input */
+textarea, input[type="text"], input[type="email"], input[type="password"] {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea:focus, input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+/* 6. Dynamic Word Count & Timer Styles */
+#timer.warning {
+  animation: pulseSubtle 1s infinite ease-in-out;
+  color: #ef4444;
+}
+
+/* 7. Animated Annotations & Feedback Output */
+.annotation-card {
+  animation: fadeInUp 0.4s ease forwards;
+  transition: transform 0.2s ease, border-left-color 0.2s ease;
+}
+
+.annotation-card:hover {
+  transform: translateX(4px);
+}
